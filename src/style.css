@@ -627,7 +627,7 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 
 /* ---------- About: 8-bit details from the Type Brief mock-up ---------- */
 .about__label { position: relative; display: flex; align-items: center; gap: 16px; margin: 0 0 .7em; font-size: 24px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.about__label:has(.mascot) { padding-top: clamp(60px, 5.6vw, 84px); }
+.about__label:has(.mascot) { padding-top: clamp(62px, 5.8vw, 88px); }
 .about__rule { position: relative; flex: 1; height: 1px; background: rgba(243,239,233,.22); font-style: normal; }
 /* three pixel squares at the end of a plain rule */
 .about__rule:not(.about__rule--lead)::after { content: ''; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; background: var(--accent);
@@ -637,9 +637,9 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 .about__rule--lead { height: 3px; background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 20px);
   -webkit-mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); }
 .about__rule--lead::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22%; background: var(--accent); }
-.mascot { position: absolute; right: 7%; bottom: calc(50% + 2px); width: clamp(52px, 5vw, 72px); color: var(--accent); animation: mascotBob 1.2s steps(2, jump-none) infinite; }
-.mascot img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.mascot__spark { position: absolute; width: 40%; right: -36%; top: -18%; animation: twinkle 1.6s steps(3, jump-none) infinite; }
+.mascot { position: absolute; right: 4%; bottom: 13px; width: clamp(76px, 7.4vw, 110px); color: var(--accent); animation: mascotBob 1.2s steps(2, jump-none) infinite; }
+.mascot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mascot .mo { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s steps(3, jump-none) infinite; }
 @keyframes mascotBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 @keyframes twinkle { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .7; } 100% { transform: scale(1); opacity: 1; } }
 
@@ -663,3 +663,12 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 .about__grid { align-items: start; }
 .about__text .about__label:first-child { margin-top: 0; }
 @media (min-width: 761px) { .about__services { padding-top: clamp(60px, 5.6vw, 84px); } }
+
+/* loading gate: the mascot walks along the bar, then waves its sparkle when done */
+.gate__walk { position: relative; height: 56px; margin: 28px 0 -30px; }
+.gate__mascot { position: absolute; bottom: 0; left: 0; width: 64px; }
+.gate__mascot svg { display: block; width: 100%; height: auto; animation: walk .32s steps(2, jump-none) infinite; }
+.gate__mascot .mo { transform-box: fill-box; transform-origin: center; animation: twinkle 1s steps(3, jump-none) infinite; }
+@keyframes walk { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-4px) rotate(2deg); } }
+.gate__progress { position: relative; height: 2px; background: var(--line); }
+.gate__progress span { background: var(--accent); }

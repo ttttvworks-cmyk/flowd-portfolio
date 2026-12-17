@@ -12,6 +12,7 @@ import { contact } from './views/contact.js';
 import { gallery } from './views/gallery.js';
 import { eventList, eventDetail } from './views/event.js';
 import logoUrl from './assets/logo.svg';
+import mascotSvg from './assets/mascot.svg?raw';
 import { phoneMQ } from './phone.js';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -257,9 +258,13 @@ function applySettings() {
 async function boot() {
   const bar = document.getElementById('gate-bar');
   const count = document.getElementById('gate-count');
+  // the pixel mascot walks along the loading bar
+  const walker = document.getElementById('gate-mascot');
+  if (walker) walker.innerHTML = mascotSvg;
   const progress = { v: 0 };
   const setP = (v) => gsap.to(progress, { v, duration: 0.8, ease: 'power2.out', onUpdate: () => {
     bar.style.transform = `scaleX(${progress.v / 100})`; count.textContent = Math.round(progress.v);
+    if (walker) { walker.style.left = `${progress.v}%`; walker.style.transform = `translateX(-${progress.v}%)`; }
   } });
   setP(25);
   // make sure the display faces are ready before covers are drawn onto canvases

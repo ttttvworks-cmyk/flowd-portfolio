@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { esc, pad, prose, label, splitLines } from '../util.js';
-import mascotUrl from '../assets/mascot.svg';
+import mascotSvg from '../assets/mascot.svg?raw';
 
 // pixel sparkle (7x7), drawn in currentColor
 const SPARK = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></svg>';
@@ -9,7 +9,7 @@ const sparks = '<span class="sparks" aria-hidden="true"><i class="spark spark--a
 const statement = (t) => splitLines(t).replace('</span></span></span> ', '</span></span>' + sparks + '</span> ');
 /** About text; the first label (TH) gets the pixel mascot standing on its rule. */
 const aboutText = (t) => prose(t).replace('<i class="about__rule" aria-hidden="true">',
-  `<span class="mascot" aria-hidden="true"><img src="${mascotUrl}" alt="">${SPARK.replace('<svg', '<svg class="mascot__spark"')}</span><i class="about__rule about__rule--lead" aria-hidden="true">`);
+  `<span class="mascot" aria-hidden="true">${mascotSvg}</span><i class="about__rule about__rule--lead" aria-hidden="true">`);
 const dots = '<span class="about__dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span>';
 import { isPhone, panelsHTML, mountPanels } from '../phone.js';
 
