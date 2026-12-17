@@ -672,3 +672,4 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 @keyframes walk { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-4px) rotate(2deg); } }
 .gate__progress { position: relative; height: 2px; background: var(--line); }
 .gate__progress span { background: var(--accent); }
+.gate__mascot.is-back svg { scale: -1 1; }

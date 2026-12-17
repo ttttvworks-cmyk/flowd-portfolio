@@ -307,11 +307,22 @@ async function boot() {
   // enter gate: user gesture is needed before audio can start
   const gate = document.getElementById('gate');
   gsap.to('#gate-actions', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', pointerEvents: 'auto' });
+  // while the visitor decides, the mascot paces up and down the bar (turning round at each end)
+  let pace = null;
+  if (walker && !reduced) {
+    const pos = { v: 100 };
+    const put = () => { walker.style.left = `${pos.v}%`; walker.style.transform = `translateX(-${pos.v}%)`; };
+    pace = gsap.timeline({ repeat: -1, delay: 0.6 })
+      .call(() => walker.classList.add('is-back'))
+      .to(pos, { v: 0, duration: 4.5, ease: 'none', onUpdate: put })
+      .call(() => walker.classList.remove('is-back'))
+      .to(pos, { v: 100, duration: 4.5, ease: 'none', onUpdate: put });
+  }
   gate.querySelectorAll('[data-enter]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.enter === 'sound') setSound(true);
     reflectSound();
     ctx.world?.intro();
-    gsap.to(gate, { opacity: 0, duration: reduced ? 0.2 : 1.2, ease: 'power2.inOut', onComplete: () => gate.remove() });
+    gsap.to(gate, { opacity: 0, duration: reduced ? 0.2 : 1.2, ease: 'power2.inOut', onComplete: () => { pace?.kill(); gate.remove(); } });
     document.body.classList.add('entered');
   }, { once: true }));
 }
