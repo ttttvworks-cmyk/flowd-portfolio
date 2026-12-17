@@ -1,4 +1,4 @@
-import logoUrl from '../src/assets/logo.png';
+import logoUrl from '../src/assets/logo.svg';
 // FlowD back office (vanilla JS). Talks to /api/admin/* on the same server.
 // The page lives at the secret link /studio-<key>/. If the host also sets ADMIN_PASSWORD, the page asks for it once
 // and this device remembers it; otherwise the link's key signs in by itself.

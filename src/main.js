@@ -11,7 +11,7 @@ import { about } from './views/about.js';
 import { contact } from './views/contact.js';
 import { gallery } from './views/gallery.js';
 import { eventList, eventDetail } from './views/event.js';
-import logoUrl from './assets/logo.png';
+import logoUrl from './assets/logo.svg';
 import { phoneMQ } from './phone.js';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
