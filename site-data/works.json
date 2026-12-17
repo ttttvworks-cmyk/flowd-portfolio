@@ -345,7 +345,9 @@
     "gallery": [],
     "order": 12,
     "createdAt": "2026-11-13T18:02:04.637Z",
-    "updatedAt": "2026-11-13T18:02:04.637Z"
+    "updatedAt": "2026-12-17T07:59:13.364Z",
+    "isEvent": true,
+    "stillsHidden": []
   },
   {
     "id": "w14",
