@@ -263,7 +263,7 @@ async function boot() {
   } });
   setP(25);
   // make sure the display faces are ready before covers are drawn onto canvases
-  await Promise.all(['400 112px Anton', '600 24px Montserrat', '400 112px Kanit'].map((f) => document.fonts?.load(f, 'Aก').catch(() => {})));
+  await Promise.all(['800 112px "FlowD Barlow"', '400 24px "Noto Sans Thai"', '700 112px "Noto Sans Thai"'].map((f) => document.fonts?.load(f, 'Aก').catch(() => {})));
   const [w, s] = STATIC
     ? await import('../server/seed.json').then(async (m) => { await document.fonts?.ready; return [m.default.works, m.default.settings]; })
     : await Promise.all([
