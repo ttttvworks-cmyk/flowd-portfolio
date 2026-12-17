@@ -15,6 +15,7 @@ import { eventList, eventDetail } from './views/event.js';
 import logoUrl from './assets/FlowD-04.svg';
 import mascotUrl from './assets/FlowD-Mascot-Idle.gif'; // owner's master pixel mascot (with toolbox): idle crouch + twinkling star
 import { phoneMQ } from './phone.js';
+import { mountMascotStage } from './mascot-stage.js';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
 CustomEase.create('flow', '0.76, 0, 0.24, 1');
@@ -323,6 +324,7 @@ async function boot() {
     ctx.world?.intro();
     gsap.to(gate, { opacity: 0, duration: reduced ? 0.2 : 1.2, ease: 'power2.inOut', onComplete: () => { pace?.kill(); gate.remove(); } });
     document.body.classList.add('entered');
+    if (!reduced) mountMascotStage(document.getElementById('hud-stage'));
   }, { once: true }));
 }
 boot();

@@ -59,6 +59,10 @@ body.is-reduced #gl { display: none; }
 .hud > * { pointer-events: auto; }
 .hud__logo img { height: 34px; width: auto; display: block; }
 .hud__right { display: flex; gap: 22px; align-items: center; }
+/* header strip where the pixel mascot wanders (src/mascot-stage.js); clipped left/right only */
+.hud__stage { position: relative; flex: 1; align-self: stretch; margin: 0 clamp(10px, 2vw, 28px); pointer-events: none !important; clip-path: inset(-200px 0 -4px 0); }
+.hud__mascot { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; will-change: transform; }
+.menu-open .hud__stage { visibility: hidden; }
 .hud__sound, .hud__menu { display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
 .bars { display: flex; gap: 2px; align-items: flex-end; height: 12px; }
 .bars i { width: 2px; height: 3px; background: currentColor; transition: height .3s; }
