@@ -98,7 +98,9 @@
     "gallery": [],
     "order": 2,
     "createdAt": "2026-11-13T18:02:04.637Z",
-    "updatedAt": "2026-11-13T18:02:04.637Z"
+    "updatedAt": "2026-12-17T07:58:00.826Z",
+    "isEvent": true,
+    "stillsHidden": []
   },
   {
     "id": "w04",
