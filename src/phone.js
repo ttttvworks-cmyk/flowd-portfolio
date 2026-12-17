@@ -27,19 +27,35 @@ export function mountPanels(el) {
   const idx = el.querySelector('[data-ph-idx]');
   let active = -1, raf = 0;
   gsap.from(track, { xPercent: 12, opacity: 0, duration: 1.1, ease: 'expo.out', delay: 0.15, clearProps: 'transform,opacity' });
+  let idle = 0;
   const update = () => {
     raf = 0;
     const x = track.scrollLeft / Math.max(1, track.clientWidth);
-    panels.forEach((p, j) => { const d = j - x; if (Math.abs(d) < 1.5) p.style.setProperty('--d', d.toFixed(3)); });
+    // every panel gets its offset (far ones clamped), so none is left half-shifted from an earlier swipe
+    panels.forEach((p, j) => { const d = Math.max(-1.5, Math.min(1.5, j - x)); p.style.setProperty('--d', Math.abs(d) < 0.004 ? '0' : d.toFixed(3)); });
     const i = Math.max(0, Math.min(panels.length - 1, Math.round(x)));
     if (i === active) return;
     active = i;
     idx.textContent = pad(i + 1);
     dots.forEach((d, j) => d.classList.toggle('is-on', j === i));
   };
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  // iPhone Safari can end a swipe between two panels, or skip the last scroll event:
+  // once the scrolling stops, line the nearest panel up exactly and redraw
+  const settle = () => {
+    idle = 0;
+    const w = Math.max(1, track.clientWidth);
+    const x = track.scrollLeft / w, i = Math.max(0, Math.min(panels.length - 1, Math.round(x)));
+    if (Math.abs(x - i) > 0.004) track.scrollTo({ left: i * w, behavior: 'smooth' });
+    update();
+  };
+  const onScroll = () => {
+    if (!raf) raf = requestAnimationFrame(update);
+    clearTimeout(idle); idle = setTimeout(settle, 160);
+  };
+  const onEnd = () => { clearTimeout(idle); idle = setTimeout(settle, 40); };
   track.addEventListener('scroll', onScroll, { passive: true });
+  track.addEventListener('scrollend', onEnd, { passive: true });
   addEventListener('resize', onScroll);
   update();
-  return () => { cancelAnimationFrame(raf); removeEventListener('resize', onScroll); };
+  return () => { cancelAnimationFrame(raf); clearTimeout(idle); removeEventListener('resize', onScroll); };
 }
