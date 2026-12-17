@@ -620,10 +620,9 @@ body { font-size: 17px; line-height: 1.6; }
 /* reduced motion: headings must show straight away (the word slide-up could stop half way and leave them hidden) */
 body.is-reduced .w > span { transform: none !important; translate: none !important; }
 /* logo: the slanted 90s FLOWD mark from the Type Brief samples (taller than the old wordmark) */
-.hud__logo img { height: clamp(44px, 4.4vw, 60px); }
+.hud__logo img { height: auto; width: clamp(64px, 6.5vw, 84px); }
 .gate__logo { width: min(340px, 64vw); }
-@media (max-width: 767px) { .hud__logo img { height: 44px; } }
-.menu-open .hud__logo img { filter: brightness(0); }
+
 
 /* ---------- About: 8-bit details from the Type Brief mock-up ---------- */
 .about__label { position: relative; display: flex; align-items: center; gap: 16px; margin: 0 0 .7em; font-size: 24px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
@@ -637,10 +636,9 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 .about__rule--lead { height: 3px; background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 20px);
   -webkit-mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); }
 .about__rule--lead::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22%; background: var(--accent); }
-.mascot { position: absolute; right: 4%; bottom: 13px; width: clamp(76px, 7.4vw, 110px); color: var(--accent); animation: mascotBob 1.2s steps(2, jump-none) infinite; }
-.mascot svg { display: block; width: 100%; height: auto; overflow: visible; }
-.mascot .mo { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s steps(3, jump-none) infinite; }
-@keyframes mascotBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.mascot { position: absolute; right: 4%; bottom: 14px; width: clamp(72px, 6.4vw, 84px); animation: hop 4s steps(8) infinite; }
+@keyframes hop { 0%, 20%, 85%, 100% { transform: none; } 30%, 75% { transform: translate(-12px, -10px); } 40%, 65% { transform: translateX(-24px); } }
+.mascot img { display: block; width: 100%; height: auto; }
 @keyframes twinkle { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .7; } 100% { transform: scale(1); opacity: 1; } }
 
 /* sparkles after KEEP THE FLOW. */
@@ -667,9 +665,7 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 /* loading gate: the mascot walks along the bar, then waves its sparkle when done */
 .gate__walk { position: relative; height: 56px; margin: 28px 0 -30px; }
 .gate__mascot { position: absolute; bottom: 0; left: 0; width: 64px; }
-.gate__mascot svg { display: block; width: 100%; height: auto; animation: walk .32s steps(2, jump-none) infinite; }
-.gate__mascot .mo { transform-box: fill-box; transform-origin: center; animation: twinkle 1s steps(3, jump-none) infinite; }
-@keyframes walk { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-4px) rotate(2deg); } }
+.gate__mascot img { display: block; width: 100%; height: auto; animation: walk .32s steps(2, jump-none) infinite; }
+@keyframes walk { from { transform: translateY(0); } to { transform: translateY(-4px); } }
 .gate__progress { position: relative; height: 2px; background: var(--line); }
 .gate__progress span { background: var(--accent); }
-.gate__mascot.is-back svg { scale: -1 1; }

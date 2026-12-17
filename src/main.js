@@ -11,8 +11,9 @@ import { about } from './views/about.js';
 import { contact } from './views/contact.js';
 import { gallery } from './views/gallery.js';
 import { eventList, eventDetail } from './views/event.js';
-import logoUrl from './assets/logo.svg';
-import mascotSvg from './assets/mascot.svg?raw';
+// brand files from FlowD-Claude (used as they are: no redraw, recolour, crop or stretch)
+import logoUrl from './assets/FlowD-04.svg';
+import mascotUrl from './assets/FlowD-Mascot.svg';
 import { phoneMQ } from './phone.js';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -260,7 +261,7 @@ async function boot() {
   const count = document.getElementById('gate-count');
   // the pixel mascot walks along the loading bar
   const walker = document.getElementById('gate-mascot');
-  if (walker) walker.innerHTML = mascotSvg;
+  if (walker) walker.innerHTML = `<img src="${mascotUrl}" alt="">`;
   const progress = { v: 0 };
   const setP = (v) => gsap.to(progress, { v, duration: 0.8, ease: 'power2.out', onUpdate: () => {
     bar.style.transform = `scaleX(${progress.v / 100})`; count.textContent = Math.round(progress.v);
@@ -307,15 +308,13 @@ async function boot() {
   // enter gate: user gesture is needed before audio can start
   const gate = document.getElementById('gate');
   gsap.to('#gate-actions', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', pointerEvents: 'auto' });
-  // while the visitor decides, the mascot paces up and down the bar (turning round at each end)
+  // while the visitor decides, the mascot paces up and down the bar
   let pace = null;
   if (walker && !reduced) {
     const pos = { v: 100 };
     const put = () => { walker.style.left = `${pos.v}%`; walker.style.transform = `translateX(-${pos.v}%)`; };
     pace = gsap.timeline({ repeat: -1, delay: 0.6 })
-      .call(() => walker.classList.add('is-back'))
       .to(pos, { v: 0, duration: 4.5, ease: 'none', onUpdate: put })
-      .call(() => walker.classList.remove('is-back'))
       .to(pos, { v: 100, duration: 4.5, ease: 'none', onUpdate: put });
   }
   gate.querySelectorAll('[data-enter]').forEach((b) => b.addEventListener('click', () => {
