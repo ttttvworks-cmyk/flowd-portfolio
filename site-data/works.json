@@ -277,7 +277,9 @@
     "gallery": [],
     "order": 9,
     "createdAt": "2026-11-13T18:02:04.637Z",
-    "updatedAt": "2026-11-13T18:02:04.637Z"
+    "updatedAt": "2026-12-17T07:58:59.239Z",
+    "isEvent": true,
+    "stillsHidden": []
   },
   {
     "id": "w11",
