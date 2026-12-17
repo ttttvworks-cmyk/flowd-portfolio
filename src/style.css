@@ -594,10 +594,7 @@ body { font-size: 17px; line-height: 1.6; }
 .gate__count { font-size: 18px; }
 
 /* TH / EN labels inside the About text */
-.about__label { display: flex; align-items: center; gap: 14px; margin: 0 0 .6em; font-size: 22px; line-height: 1; letter-spacing: .06em; color: var(--accent); }
-.about__label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .about__text p + .about__label { margin-top: 1.8em; }
-.about__services .page__kicker { color: var(--accent); font-size: 22px; letter-spacing: .06em; }
 .about__services li { align-items: baseline; font-size: clamp(20px, 1.7vw, 26px); }
 
 /* body copy: 18px on phones, rising to 21px on desktop */
@@ -627,3 +624,42 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 .gate__logo { width: min(340px, 64vw); }
 @media (max-width: 767px) { .hud__logo img { height: 44px; } }
 .menu-open .hud__logo img { filter: brightness(0); }
+
+/* ---------- About: 8-bit details from the Type Brief mock-up ---------- */
+.about__label { position: relative; display: flex; align-items: center; gap: 16px; margin: 0 0 .7em; font-size: 24px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.about__label:has(.mascot) { padding-top: clamp(60px, 5.6vw, 84px); }
+.about__rule { position: relative; flex: 1; height: 1px; background: rgba(243,239,233,.22); font-style: normal; }
+/* three pixel squares at the end of a plain rule */
+.about__rule:not(.about__rule--lead)::after { content: ''; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; background: var(--accent);
+  box-shadow: -9px 0 0 rgba(255,90,31,.7), -18px 0 0 rgba(255,90,31,.45); }
+.about__rule:not(.about__rule--lead) { background: linear-gradient(90deg, rgba(243,239,233,.22), rgba(243,239,233,.22)) left / calc(100% - 34px) 1px no-repeat; }
+/* the TH rule: orange dashes fading out, then a solid floor under the mascot */
+.about__rule--lead { height: 3px; background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 20px);
+  -webkit-mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); }
+.about__rule--lead::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22%; background: var(--accent); }
+.mascot { position: absolute; right: 7%; bottom: calc(50% + 2px); width: clamp(52px, 5vw, 72px); color: var(--accent); animation: mascotBob 1.2s steps(2, jump-none) infinite; }
+.mascot img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.mascot__spark { position: absolute; width: 40%; right: -36%; top: -18%; animation: twinkle 1.6s steps(3, jump-none) infinite; }
+@keyframes mascotBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes twinkle { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .7; } 100% { transform: scale(1); opacity: 1; } }
+
+/* sparkles after KEEP THE FLOW. */
+.about__statement .line { position: relative; width: fit-content; }
+.sparks { position: absolute; left: 100%; top: -.32em; width: .62em; height: .62em; pointer-events: none; }
+.spark { position: absolute; display: block; }
+.spark svg { display: block; width: 100%; height: 100%; }
+.spark--a { width: .3em; height: .3em; left: .1em; top: .14em; color: var(--accent); animation: twinkle 1.4s steps(3, jump-none) infinite; }
+.spark--b { width: .14em; height: .14em; left: -.02em; top: 0; color: var(--fg); animation: twinkle 1.9s steps(3, jump-none) infinite .3s; }
+.spark--c { width: .11em; height: .11em; left: .44em; top: -.04em; color: var(--accent); animation: twinkle 1.1s steps(3, jump-none) infinite .6s; }
+.ph-about--lead { overflow-x: clip; }
+
+/* kicker marker and page dots */
+.about .page__head { position: relative; }
+.about .page__head > .page__kicker:first-child::before, [data-ph='about'] .ph__kicker::before { content: ''; display: inline-block; vertical-align: -1px; margin-right: 10px; border-left: 6px solid var(--accent); border-block: 5px solid transparent; }
+.about__dots { position: absolute; right: 0; top: 4px; display: flex; gap: 5px; }
+.about__dots i { width: 8px; height: 8px; background: rgba(243,239,233,.25); }
+.about__dots i.on { background: var(--accent); }
+.about__services .about__label { margin-bottom: .4em; }
+.about__grid { align-items: start; }
+.about__text .about__label:first-child { margin-top: 0; }
+@media (min-width: 761px) { .about__services { padding-top: clamp(60px, 5.6vw, 84px); } }
