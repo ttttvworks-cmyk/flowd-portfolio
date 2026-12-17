@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { esc, pad, prose, label, splitLines } from '../util.js';
-import mascotUrl from '../assets/FlowD-Mascot.svg';
+import mascotUrl from '../assets/FlowD-Mascot-Pixel.svg';
 
 // pixel sparkle (7x7), drawn in currentColor
 const SPARK = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></svg>';

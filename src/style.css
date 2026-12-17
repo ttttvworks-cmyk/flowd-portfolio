@@ -636,10 +636,16 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 .about__rule--lead { height: 3px; background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 20px);
   -webkit-mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); }
 .about__rule--lead::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22%; background: var(--accent); }
-.mascot { position: absolute; right: 4%; bottom: 14px; width: clamp(72px, 6.4vw, 84px); animation: hop 4s steps(8) infinite; }
+.mascot { position: absolute; right: 4%; bottom: 14px; width: 78px; animation: hop 4s steps(8) infinite; }
 @keyframes hop { 0%, 20%, 85%, 100% { transform: none; } 30%, 75% { transform: translate(-12px, -10px); } 40%, 65% { transform: translateX(-24px); } }
-.mascot img { display: block; width: 100%; height: auto; }
-@keyframes twinkle { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .7; } 100% { transform: scale(1); opacity: 1; } }
+/* sparkles: whole 7px pixel cells so they stay square-edged */
+.spark svg { shape-rendering: crispEdges; image-rendering: pixelated; }
+@supports (width: round(1px, 1px)) {
+  .spark--a { width: max(14px, round(.3em, 7px)); height: max(14px, round(.3em, 7px)); }
+  .spark--b, .spark--c { width: max(7px, round(.14em, 7px)); height: max(7px, round(.14em, 7px)); }
+}
+.mascot img, .gate__mascot img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 
 /* sparkles after KEEP THE FLOW. */
 .about__statement .line { position: relative; width: fit-content; }
@@ -664,7 +670,7 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 
 /* loading gate: the mascot walks along the bar, then waves its sparkle when done */
 .gate__walk { position: relative; height: 56px; margin: 28px 0 -30px; }
-.gate__mascot { position: absolute; bottom: 0; left: 0; width: 64px; }
+.gate__mascot { position: absolute; bottom: 0; left: 0; width: 78px; }
 .gate__mascot img { display: block; width: 100%; height: auto; animation: walk .32s steps(2, jump-none) infinite; }
 @keyframes walk { from { transform: translateY(0); } to { transform: translateY(-4px); } }
 .gate__progress { position: relative; height: 2px; background: var(--line); }

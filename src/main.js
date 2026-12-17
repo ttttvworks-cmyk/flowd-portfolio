@@ -13,7 +13,7 @@ import { gallery } from './views/gallery.js';
 import { eventList, eventDetail } from './views/event.js';
 // brand files from FlowD-Claude (used as they are: no redraw, recolour, crop or stretch)
 import logoUrl from './assets/FlowD-04.svg';
-import mascotUrl from './assets/FlowD-Mascot.svg';
+import mascotUrl from './assets/FlowD-Mascot-Pixel.svg'; // FlowD-Mascot.svg snapped to a square pixel grid (OK'd by the owner)
 import { phoneMQ } from './phone.js';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
