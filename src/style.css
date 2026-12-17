@@ -626,7 +626,7 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 
 /* ---------- About: 8-bit details from the Type Brief mock-up ---------- */
 .about__label { position: relative; display: flex; align-items: center; gap: 16px; margin: 0 0 .7em; font-size: 24px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.about__label:has(.mascot) { padding-top: clamp(62px, 5.8vw, 88px); }
+.about__label:has(.mascot) { padding-top: clamp(86px, 7.4vw, 104px); }
 .about__rule { position: relative; flex: 1; height: 1px; background: rgba(243,239,233,.22); font-style: normal; }
 /* three pixel squares at the end of a plain rule */
 .about__rule:not(.about__rule--lead)::after { content: ''; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; background: var(--accent);
@@ -636,8 +636,8 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 .about__rule--lead { height: 3px; background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 20px);
   -webkit-mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); }
 .about__rule--lead::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22%; background: var(--accent); }
-.mascot { position: absolute; right: 4%; bottom: 14px; width: 78px; animation: hop 4s steps(8) infinite; }
-@keyframes hop { 0%, 20%, 85%, 100% { transform: none; } 30%, 75% { transform: translate(-12px, -10px); } 40%, 65% { transform: translateX(-24px); } }
+.mascot { position: absolute; right: 4%; bottom: 14px; width: 88px; } /* 66x52-cell sprite: 88px = 4 device px per cell on 3x phones */
+@media (min-width: 768px) { .mascot, .gate__mascot { width: 99px; } } /* 3 device px per cell on 2x screens */
 /* sparkles: whole 7px pixel cells so they stay square-edged */
 .spark svg { shape-rendering: crispEdges; image-rendering: pixelated; }
 @supports (width: round(1px, 1px)) {
@@ -669,9 +669,7 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 @media (min-width: 761px) { .about__services { padding-top: clamp(60px, 5.6vw, 84px); } }
 
 /* loading gate: the mascot walks along the bar, then waves its sparkle when done */
-.gate__walk { position: relative; height: 56px; margin: 28px 0 -30px; }
-.gate__mascot { position: absolute; bottom: 0; left: 0; width: 78px; }
-.gate__mascot img { display: block; width: 100%; height: auto; animation: walk .32s steps(2, jump-none) infinite; }
-@keyframes walk { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.gate__walk { position: relative; height: 80px; margin: 28px 0 -30px; }
+.gate__mascot { position: absolute; bottom: 0; left: 0; width: 88px; }
 .gate__progress { position: relative; height: 2px; background: var(--line); }
 .gate__progress span { background: var(--accent); }
