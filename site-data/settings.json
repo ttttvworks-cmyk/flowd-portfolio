@@ -1,5 +1,5 @@
 {
-  "siteName": "FlowD",
+  "siteName": "PLAYLIST",
   "tagline": "\" Keep the flow. Make the magic. \"",
   "about": "TH\n\nFlowD เกิดจากกลุ่มเพื่อนที่มีความถนัดแตกต่างกัน แต่มีความหลงใหลในงานเบื้องหลังเหมือนกัน\n\nเราผสมผสานทักษะด้านงานศิลป์ การสร้างพร็อพ และเอฟเฟกต์กลไก (Mechanical SFX) เข้าด้วยกัน ผ่านกระบวนการคิด ออกแบบ ทดลอง และลงมือสร้าง เพื่อเปลี่ยนสิ่งที่อยู่ในจินตนาการให้เกิดขึ้นจริง\n\nสำหรับเรา ความสนุกของทุกโปรเจกต์คือการค้นหาวิธีทำให้ไอเดียนั้นเป็นไปได้\n\nEN\n\nFlowD was born from a group of friends with different skills and a shared passion for working behind the scenes.\n\nWe bring together art, prop making and mechanical special effects through design, experimentation and hands-on craftsmanship to turn imagination into reality.\n\nFor us, the fun in every project lies in figuring out how to make it happen.\n\nCommercials · Music Videos · Digital Content · Live Events",
   "services": [
@@ -13,7 +13,6 @@
   "address": "Bangkok, Thailand",
   "socials": [],
   "menu": {
-    "/": "PLAYLIST",
     "/event": "MECHANIC & SFX",
     "/work": "BEHIND"
   }
