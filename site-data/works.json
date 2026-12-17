@@ -441,7 +441,9 @@
     "gallery": [],
     "order": 16,
     "createdAt": "2026-11-13T18:02:04.637Z",
-    "updatedAt": "2026-12-03T09:18:36.727Z"
+    "updatedAt": "2026-12-17T07:59:23.915Z",
+    "isEvent": true,
+    "stillsHidden": []
   },
   {
     "id": "w18",
