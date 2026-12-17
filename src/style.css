@@ -641,7 +641,7 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
   -webkit-mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 45%, rgba(0,0,0,.35) 60% 78%, #000 78%); }
 .about__rule--lead::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22%; background: var(--accent); }
 .mascot { position: absolute; right: 4%; bottom: 14px; width: 88px; } /* 66x52-cell sprite: 88px = 4 device px per cell on 3x phones */
-@media (min-width: 768px) { .mascot, .gate__mascot { width: 99px; } } /* 3 device px per cell on 2x screens */
+@media (min-width: 768px) { .mascot { width: 99px; } } /* 3 device px per cell on 2x screens */
 /* sparkles: whole 7px pixel cells so they stay square-edged */
 .spark svg { shape-rendering: crispEdges; image-rendering: pixelated; }
 @supports (width: round(1px, 1px)) {
@@ -674,6 +674,8 @@ body.is-reduced .w > span { transform: none !important; translate: none !importa
 
 /* loading gate: the mascot walks along the bar, then waves its sparkle when done */
 .gate__walk { position: relative; height: 80px; margin: 28px 0 -30px; }
-.gate__mascot { position: absolute; bottom: 0; left: 0; width: 88px; }
+.gate__mascot { position: absolute; bottom: 0; left: 0; width: max-content; }
+.gate__mascot img { width: 88px; }
+.gate__sprite { display: block; image-rendering: pixelated; }
 .gate__progress { position: relative; height: 2px; background: var(--line); }
 .gate__progress span { background: var(--accent); }

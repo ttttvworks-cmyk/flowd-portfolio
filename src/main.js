@@ -13,9 +13,9 @@ import { gallery } from './views/gallery.js';
 import { eventList, eventDetail } from './views/event.js';
 // brand files from FlowD-Claude (used as they are: no redraw, recolour, crop or stretch)
 import logoUrl from './assets/FlowD-04.svg';
-import mascotUrl from './assets/FlowD-Mascot-Idle.gif'; // owner's master pixel mascot (with toolbox): idle crouch + twinkling star
 import { phoneMQ } from './phone.js';
-import { mountMascotStage } from './mascot-stage.js';
+import { mountMascotStage, mountWalker } from './mascot-stage.js';
+import mascotStill from './assets/FlowD-Mascot-Master.svg';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
 CustomEase.create('flow', '0.76, 0, 0.24, 1');
@@ -262,7 +262,9 @@ async function boot() {
   const count = document.getElementById('gate-count');
   // the pixel mascot walks along the loading bar
   const walker = document.getElementById('gate-mascot');
-  if (walker) walker.innerHTML = `<img src="${mascotUrl}" alt="">`;
+  // same walk cycle as the header mascot; it turns to face the way it walks
+  const sprite = walker && !reduced ? mountWalker(walker) : null;
+  if (walker && !sprite) walker.innerHTML = `<img src="${mascotStill}" alt="">`;
   const progress = { v: 0 };
   const setP = (v) => gsap.to(progress, { v, duration: 0.8, ease: 'power2.out', onUpdate: () => {
     bar.style.transform = `scaleX(${progress.v / 100})`; count.textContent = Math.round(progress.v);
@@ -311,18 +313,21 @@ async function boot() {
   gsap.to('#gate-actions', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', pointerEvents: 'auto' });
   // while the visitor decides, the mascot paces up and down the bar
   let pace = null;
-  if (walker && !reduced) {
+  sprite?.idle();
+  if (sprite) {
     const pos = { v: 100 };
     const put = () => { walker.style.left = `${pos.v}%`; walker.style.transform = `translateX(-${pos.v}%)`; };
-    pace = gsap.timeline({ repeat: -1, delay: 0.6 })
-      .to(pos, { v: 0, duration: 4.5, ease: 'none', onUpdate: put })
-      .to(pos, { v: 100, duration: 4.5, ease: 'none', onUpdate: put });
+    pace = gsap.timeline({ repeat: -1, delay: 1.2 })
+      .call(() => sprite.walk(-1)).to(pos, { v: 0, duration: 7, ease: 'none', onUpdate: put })
+      .call(() => sprite.idle()).to({}, { duration: 1.4 })
+      .call(() => sprite.walk(1)).to(pos, { v: 100, duration: 7, ease: 'none', onUpdate: put })
+      .call(() => sprite.idle()).to({}, { duration: 1.4 });
   }
   gate.querySelectorAll('[data-enter]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.enter === 'sound') setSound(true);
     reflectSound();
     ctx.world?.intro();
-    gsap.to(gate, { opacity: 0, duration: reduced ? 0.2 : 1.2, ease: 'power2.inOut', onComplete: () => { pace?.kill(); gate.remove(); } });
+    gsap.to(gate, { opacity: 0, duration: reduced ? 0.2 : 1.2, ease: 'power2.inOut', onComplete: () => { pace?.kill(); sprite?.stop(); gate.remove(); } });
     document.body.classList.add('entered');
     if (!reduced) mountMascotStage(document.getElementById('hud-stage'));
   }, { once: true }));

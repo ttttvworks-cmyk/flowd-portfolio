@@ -98,3 +98,43 @@ export function mountMascotStage(host) {
   vis();
   return canvas;
 }
+
+// A small player for one spot (the loading bar): walk left/right or stand, cropped to the
+// character so the element's box hugs it. Mirroring keeps the body in place (crop is centred on it).
+export function mountWalker(el) {
+  const { w: FW, h: FH, cx: CX, anims } = meta;
+  const X0 = CX - 35, CW = 70, Y0 = 28, CH = FH - 28;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'gate__sprite';
+  el.replaceChildren(canvas);
+  const ctx = canvas.getContext('2d');
+  const img = new Image(); img.src = sheetUrl;
+  let k = 1;
+  const size = () => {
+    const dpr = window.devicePixelRatio || 1;
+    k = Math.max(1, Math.round((40 * dpr) / 52));
+    canvas.width = CW * k; canvas.height = CH * k;
+    canvas.style.width = `${CW * k / dpr}px`; canvas.style.height = `${CH * k / dpr}px`;
+    ctx.imageSmoothingEnabled = false;
+  };
+  size(); addEventListener('resize', size);
+  let anim = 'walk', face = 1, fi = 0, ft = 0, prev = performance.now(), last = '', raf = 0, alive = true;
+  const tick = (now) => {
+    if (!alive) return;
+    raf = requestAnimationFrame(tick);
+    const d = anims[anim].d; ft += Math.min(100, now - prev); prev = now;
+    while (ft >= d[fi]) { ft -= d[fi]; fi = (fi + 1) % d.length; }
+    if (!img.complete) return;
+    const key = `${anim}:${fi}:${face}`; if (key === last) return; last = key;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (face < 0) ctx.setTransform(-1, 0, 0, 1, canvas.width, 0);
+    ctx.drawImage(img, fi * FW + X0, anims[anim].row * FH + Y0, CW, CH, 0, 0, CW * k, CH * k);
+  };
+  raf = requestAnimationFrame(tick);
+  const set = (a, f = face) => { if (a !== anim) { anim = a; fi = 0; ft = 0; } face = f; };
+  return {
+    walk: (dir) => set('walk', dir),
+    idle: () => set('idle'),
+    stop: () => { alive = false; cancelAnimationFrame(raf); removeEventListener('resize', size); },
+  };
+}
