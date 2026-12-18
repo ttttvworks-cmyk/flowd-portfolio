@@ -5,7 +5,7 @@
 import sheetUrl from './assets/mascot/sheet.png';
 import meta from './assets/mascot/sheet.json';
 
-const TRICKS = ['wave', 'hammer', 'popper', 'jump', 'flower', 'smoke'];
+const TRICKS = ['wave', 'hammer', 'popper', 'jump', 'flower', 'smoke', 'bomb', 'clones'];
 const TRICK_EVERY = 10000;
 
 export function mountMascotStage(host) {
@@ -35,7 +35,7 @@ export function mountMascotStage(host) {
   let x = null;             // body centre, in css px from the host's left edge
   let face = 1;             // 1 = right, -1 = left
   let mode = 'idle', anim = 'idle', fi = 0, ft = 0, target = 0, until = 0;
-  let lastTrick = performance.now(), prevTrick = '';
+  let lastTrick = performance.now(), prevTrick = '', pending = '';
   const rand = (a, b) => a + Math.random() * (b - a);
   const span = () => {
     const W = host.clientWidth, half = 34 * cell;      // toolbox side reaches ~33 cells from the body centre
@@ -64,6 +64,7 @@ export function mountMascotStage(host) {
     ft += dt;
     while (ft >= d[fi]) {
       ft -= d[fi]; fi += 1;
+      if (anim === 'bomb' && fi === anims.bomb.tele) { const [a, b] = span(); x = rand(a, b); face = Math.random() < 0.5 ? -1 : 1; } // vanished: reappear elsewhere
       if (fi >= d.length) {
         fi = 0;
         if (mode === 'trick') { lastTrick = now; rest(now); }
@@ -71,15 +72,22 @@ export function mountMascotStage(host) {
     }
     // behaviour
     const trickDue = now - lastTrick > TRICK_EVERY;
-    if (mode === 'walk' && trickDue) rest(now);       // stop where it is, then do a trick
+    if (mode === 'walk' && trickDue && !pending) rest(now);  // stop where it is, then do a trick
     if (mode === 'walk') {
       const speed = Math.min(48, Math.max(26, host.clientWidth / 18)); // css px per second
       const step = speed * dt / 1000;
-      if (Math.abs(target - x) <= step) { x = target; rest(now); } else x += step * face;
+      if (Math.abs(target - x) <= step) {
+        x = target;
+        if (pending) { mode = 'trick'; play(pending); pending = ''; } else rest(now);
+      } else x += step * face;
     } else if (mode === 'idle') {
       if (trickDue) {
         let t; do { t = TRICKS[Math.floor(Math.random() * TRICKS.length)]; } while (t === prevTrick);
-        prevTrick = t; mode = 'trick'; play(t);
+        prevTrick = t;
+        // the clones need room on both sides: walk to the middle of the strip first
+        const mid = (a + b) / 2;
+        if (t === 'clones' && Math.abs(x - mid) > 8) { pending = t; target = mid; face = mid > x ? 1 : -1; mode = 'walk'; play('walk'); }
+        else { mode = 'trick'; play(t); }
       } else if (now > until) pickWalk();
     }
     // draw (snap to whole cells so pixels never straddle device pixels)
