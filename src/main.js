@@ -15,6 +15,7 @@ import { eventList, eventDetail } from './views/event.js';
 import logoUrl from './assets/FlowD-04.svg';
 import { phoneMQ } from './phone.js';
 import { mountMascotStage, mountWalker } from './mascot-stage.js';
+import { keepClipsPlaying } from './inline-video.js';
 import mascotStill from './assets/FlowD-Mascot-Master.svg';
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -305,6 +306,7 @@ async function boot() {
     navigate(`/work/${encodeURIComponent(card.work.slug)}`);
   };
   initCursor();
+  keepClipsPlaying(app);
   render(currentPath(), { first: true });
   await setP(100);
 
