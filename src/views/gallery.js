@@ -72,7 +72,7 @@ export const gallery = {
       const v = +a.dataset.v;
       info.querySelector('.gal-info__kicker').textContent = [pad(+a.dataset.wi + 1), w.category, w.year].filter(Boolean).join(' · ');
       info.querySelector('.gal-info__title').textContent = w.title + ((w.videos || []).length > 1 ? `  (${pad(v + 1)})` : '');
-      info.querySelector('.gal-info__meta').textContent = [w.client, w.role, w.credits].filter(Boolean).join('  ·  ');
+      info.querySelector('.gal-info__meta').textContent = [w.client, w.role, w.credits].filter(Boolean).join('\n').split(/\s*\n\s*/).filter(Boolean).join('  ·  ');
       info.classList.add('is-on');
     };
     rowsEl.querySelectorAll('.gal__item').forEach((a) => {

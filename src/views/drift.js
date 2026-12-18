@@ -88,7 +88,7 @@ export async function mountDrift(el, ctx) {
         const w = items[i].w;
         info.querySelector('.gal-info__kicker').textContent = [pad(items[i].wi + 1), w.category, w.year].filter(Boolean).join(' · ');
         info.querySelector('.gal-info__title').textContent = w.title;
-        info.querySelector('.gal-info__meta').textContent = [w.client, w.role].filter(Boolean).join('  ·  ');
+        info.querySelector('.gal-info__meta').textContent = [w.client, w.role].filter(Boolean).join('\n').split(/\s*\n\s*/).filter(Boolean).join('  ·  ');
         info.classList.add('is-on');
       }, 350);
     });

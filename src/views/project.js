@@ -4,6 +4,8 @@ import { esc, pad, paragraphs, splitWords } from '../util.js';
 import { coverHTML, mediaHTML } from '../media.js';
 import { audio, setSound } from '../audio.js';
 
+// role and credits can hold several lines; one-line spots join them with dots
+const oneLine = (s = '') => String(s).split(/\s*\n\s*/).filter(Boolean).join(' · ');
 const STATIC = import.meta.env.VITE_STATIC === '1';
 
 export const project = {
@@ -26,7 +28,7 @@ export const project = {
       </header>
       <div class="project__cover" data-parallax>${coverHTML(w, i)}</div>
       <div class="project__body">
-        <dl class="project__meta">${meta.map(([k, v]) => `<div data-reveal><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <dl class="project__meta">${meta.map(([k, v]) => `<div data-reveal><dt>${k}</dt><dd>${esc(v).replace(/\n/g, '<br>')}</dd></div>`).join('')}</dl>
         <div class="project__text" data-reveal>${paragraphs(w.description)}
           ${videos.length ? `<div class="project__watch">${videos.map((u, vi) => `<a class="watch" href="${esc(u)}" target="_blank" rel="noopener"><b>▶</b> ${platform(u)}${videos.length > 1 ? ' ' + pad(vi + 1) : ''} ↗</a>`).join('')}</div>` : ''}
         </div>
@@ -104,7 +106,7 @@ function stageHTML(w, i, list, meta, next) {
       <div class="stage__ui">
         <a class="back" href="/work" data-back><span class="arrow">←</span> กลับ</a>
         <div class="stage__info">
-          <p class="page__kicker">${pad(i + 1)} — ${esc(w.category)}${w.year ? ' · ' + esc(w.year) : ''}${w.role ? ' · ' + esc(w.role) : ''}</p>
+          <p class="page__kicker">${pad(i + 1)} — ${esc(w.category)}${w.year ? ' · ' + esc(w.year) : ''}${w.role ? ' · ' + esc(oneLine(w.role)) : ''}</p>
           <h1 class="stage__title">${splitWords(w.title)}</h1>
           ${w.client ? `<p class="stage__client">${esc(w.client)}</p>` : ''}
         </div>
@@ -118,7 +120,7 @@ function stageHTML(w, i, list, meta, next) {
     </section>
     <div class="page project__after">
       <div class="project__body">
-        <dl class="project__meta">${meta.map(([k, v]) => `<div data-reveal><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <dl class="project__meta">${meta.map(([k, v]) => `<div data-reveal><dt>${k}</dt><dd>${esc(v).replace(/\n/g, '<br>')}</dd></div>`).join('')}</dl>
         <div class="project__text" data-reveal>${paragraphs(w.description) || `<p>${esc(w.title)}</p>`}</div>
       </div>
       ${w.gallery?.length ? `<div class="project__gallery">${w.gallery.map((m, gi) => `<figure class="g g--${gi % 3}" data-reveal>${mediaHTML(m, w.title)}</figure>`).join('')}</div>` : ''}
