@@ -44,7 +44,7 @@ export function placeholderCanvas(work, index = 0) {
   g.font = '600 24px "FlowD Sukhumvit", "Noto Sans Thai", sans-serif';
   g.fillText(String(index + 1).padStart(2, '0') + '  ' + (work.category || '').toUpperCase() + (work.year ? '  ·  ' + work.year : ''), 56, 92);
   g.textAlign = 'right';
-  g.fillText((work.role || '').toUpperCase(), c.width - 56, 92);
+  g.fillText((work.role || '').split('\n')[0].toUpperCase(), c.width - 56, 92);
   g.textAlign = 'left';
   g.font = '800 112px "FlowD Barlow", "FlowD Sukhumvit", "Noto Sans Thai", sans-serif';
   wrapText(g, (work.title || 'Untitled').toUpperCase(), 56, c.height - 86, c.width - 112, 116);

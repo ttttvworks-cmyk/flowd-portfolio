@@ -132,12 +132,12 @@ function slugify(text, works, selfId) {
   return slug;
 }
 function applyFields(work, body, works) {
-  const str = (k, max = 200) => (body[k] !== undefined ? String(body[k]).slice(0, max).trim() : work[k]);
+  const str = (k, max = 200) => (body[k] !== undefined ? String(body[k]).replace(/\r\n?/g, '\n').slice(0, max).trim() : work[k]);
   work.title = str('title') || work.title || 'Untitled';
   work.category = str('category', 60) || work.category || 'Other';
   work.year = str('year', 10) ?? '';
   work.client = str('client') ?? '';
-  work.role = str('role') ?? '';
+  work.role = str('role', 1000) ?? '';
   work.description = str('description', 20000) ?? '';
   work.credits = str('credits', 1000) ?? '';
   if (body.videos !== undefined) {
